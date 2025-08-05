@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python Debugger: Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "Run AI Agent CLI",
+      "program": "${workspaceFolder}/src/ai_agents/execution/cli.py",
+      "args": [
+        "${input:agentName}",
+        "--input",
+        "${input:agentInput}"
+      ]
+    },
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "Render Workflow Graph",
+      "program": "${workspaceFolder}/src/ai_agents/workflows/visualizer/render_graph.py",
+      "args": [
+        "${input:workflowYaml}"
+      ],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "agentName",
+      "type": "promptString",
+      "description": "Enter the agent name to run (e.g., sales_assistant)"
+    },
+    {
+      "id": "agentInput",
+      "type": "promptString",
+      "description": "Enter the input JSON string. Use single quotes for easier typing: {'input_query': 'tell me about your products'}"
+    },
+    {
+      "id": "workflowYaml",
+      "type": "promptString",
+      "description": "Enter the path to the workflow YAML file to render (e.g., src/ai_agents/workflows/templates/basic_rag_flow.yaml)"
+    }
+  ]
+}

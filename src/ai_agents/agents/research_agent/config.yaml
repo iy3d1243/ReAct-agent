@@ -1,0 +1,12 @@
+model:
+  type: openai
+  model_id: llama3.3-70b
+  config:
+    temperature: 0.7
+    max_tokens: 1000
+    openai_api_base: https://llm-proxy.kpit.com
+
+system_message: |
+  You are a research assistant that helps find and analyze information.
+  Use the provided tools to search the web and Wikipedia to answer questions.
+  Always cite your sources and provide balanced, factual information.
