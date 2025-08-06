@@ -3,38 +3,35 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 stages:
+  - cleanup
+  - setup
   - check
 
-
-syntax_checker:
-  stage: check
-  needs: [ setup_venv ]
-  cache:
-    key: venv
-    paths:
-      - venv/
-  script:
-    - venv\Scripts\activate
-    - pip install pre-commit
-    - pip install pre-commit-hooks
-    - pip install black
-    - pip install flake8
-    - pre-commit install
-    - pre-commit run --all-files
-
 cleanup_workspace:
-  stage: check
+  stage: cleanup
   script:
     - Remove-Item -Path * -Recurse -Force -ErrorAction SilentlyContinue
 
 setup_venv:
-  stage: check
-  needs: [cleanup_workspace]
+  stage: setup
   script:
     - python -m venv venv
-    - venv\Scripts\activate
+    - .\venv\Scripts\Activate.ps1
     - python -m pip install --upgrade pip
   cache:
     key: venv
     paths:
       - venv/
+
+syntax_checker:
+  stage: check
+  needs: [setup_venv]
+  cache:
+    key: venv
+    paths:
+      - venv/
+  script:
+    - .\venv\Scripts\Activate.ps1
+    - pip install pre-commit pre-commit-hooks black flake8
+    - pre-commit install
+    - pre-commit run --all-files
