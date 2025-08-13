@@ -3,6 +3,7 @@ from typing import Dict, Type
 from ai_agents.agents.sales_assistant import SalesAgent
 from ai_agents.agents.supervisor import SupervisorAgent
 from ai_agents.agents.research_agent import ResearchAgent
+from ai_agents.agents.unified_react_agent import UnifiedReActAgent
 
 # from ai_agents.agents.dev_assistant import DevAssistantAgent  # Uncomment/add as needed
 
@@ -13,6 +14,7 @@ AGENT_REGISTRY: Dict[str, Type] = {
     "sales_assistant": SalesAgent,
     "supervisor": SupervisorAgent,
     "research": ResearchAgent,
+    "unified_react": UnifiedReActAgent,
     # "dev_assistant": DevAssistantAgent,
     # "support_bot": SupportBotAgent,
 }

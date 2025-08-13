@@ -7,6 +7,9 @@ Tools must inherit from BaseTool and implement the required methods.
 from typing import Dict, Type
 from .base import BaseTool
 from .search import SearchTool
+from .gitlab_tools import GitLabFileTool, GitLabSHATool, GitLabTimestampTool
+from .file_tools import PCAPListTool, LogListTool, PCAPInfoTool, LogContentTool, LogSearchTool
+from .sql_tools import SQLSchemaTool, SQLQueryTool, SQLCheckerTool
 
 
 class ToolRegistry:
@@ -56,3 +59,20 @@ class ToolRegistry:
 
 # Register built-in tools
 ToolRegistry.register(SearchTool)
+
+# Register GitLab tools
+ToolRegistry.register(GitLabSHATool)
+ToolRegistry.register(GitLabFileTool)
+ToolRegistry.register(GitLabTimestampTool)
+
+# Register File System tools
+ToolRegistry.register(PCAPListTool)
+ToolRegistry.register(LogListTool)
+ToolRegistry.register(PCAPInfoTool)
+ToolRegistry.register(LogContentTool)
+ToolRegistry.register(LogSearchTool)
+
+# Register SQL tools
+ToolRegistry.register(SQLSchemaTool)
+ToolRegistry.register(SQLQueryTool)
+ToolRegistry.register(SQLCheckerTool)

@@ -37,5 +37,13 @@ def load_env_vars() -> Dict[str, str]:
         dict: Environment settings.
     """
     load_dotenv()
-    keys = ["OPENAI_API_KEY", "REDIS_HOST", "REDIS_PORT"]
+    keys = [
+        "OPENAI_API_KEY", "REDIS_HOST", "REDIS_PORT",
+        "MISTRAL_API_KEY", "MISTRAL_MODEL", "MISTRAL_GITLAB_MODEL",
+        "GITLAB_URL", "GITLAB_PROJECT_ID", "GITLAB_TOKEN",
+        "SQL_SERVER", "SQL_DATABASE", "SQL_TRUSTED_CONNECTION",
+        "SQL_USERNAME", "SQL_PASSWORD",
+        "PCAP_FOLDER", "LOG_FOLDER", "MAX_LOG_LINES", "MAX_SEARCH_RESULTS",
+        "ENABLE_SQL", "AGENT_VERBOSE", "AGENT_DEBUG"
+    ]
     return {key: os.getenv(key, "") for key in keys}
