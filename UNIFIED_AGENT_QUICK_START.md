@@ -64,8 +64,9 @@ python -m ai_agents.execution.cli unified_react --input '{"query": "Search for e
 # Get log content
 python -m ai_agents.execution.cli unified_react --input '{"query": "Show me app.log"}'
 ```
-
-## 🔧 What Was Recreated
+# NOTE !! : poewershell and cmd both eat parts of JSON string so u may have to use \ to solve this issue
+# EX :    --input '{\"query\": \"What tables are available?\"}'
+## 🔧 What Was Recreat# ed
 
 From the original v1_agent, I recreated:
 

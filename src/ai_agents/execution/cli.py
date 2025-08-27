@@ -9,7 +9,7 @@ from ai_agents.agents.registry import get_agent
 from ai_agents.utils.config_loader import load_env_vars
 from ai_agents.utils.json_utils import load_json_string
 from ai_agents.execution.runner import run_agent
-
+import json 
 
 def parse_args():
     """Parse command line arguments for the CLI.
@@ -58,4 +58,4 @@ def main() -> Dict[str, Any]:
 
 if __name__ == "__main__":
     results = main()
-    print(results)
+    #print(results) #messy output when running the unified react agent

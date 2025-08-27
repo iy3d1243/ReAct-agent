@@ -17,7 +17,6 @@ from langchain_community.utilities import SQLDatabase
 from langchain_community.agent_toolkits.sql.toolkit import SQLDatabaseToolkit
 from ..agent_base import AgentBase
 
-
 class UnifiedReActAgent(AgentBase):
     """
     Unified ReAct agent for GitLab file operations, SQL database queries, and file system operations.
@@ -517,7 +516,7 @@ For GitLab operations:
 
 For SQL operations:
 1. Never make up or guess any value (e.g., `sha`, `status`, `duration`, etc.).
-2. Start by using `sql_db_schema` to understand the database structure
+2. Start by using `sql_db_schema` to understand the database structure . 
 3. Use `sql_db_query_checker` to verify any SQL query before running it.
 4. Use `sql_db_query` to retrieve real data.
 5. Use JOINs between tables only when needed and based on schema relationships.
@@ -536,6 +535,8 @@ General rules:
 7. If a tool returns an error, DO NOT retry the same action. Instead, explain the error in your Final Answer
 8. Once you have the information requested, immediately provide the Final Answer - do not keep searching
 9. If you cannot complete the task due to errors, explain what went wrong in your Final Answer
+10. the database contains metadata about test cases, runs, and executions while the GitLab repository contains source code and file content
+11. Always return the Final Answer in a clean, readable format without unnecessary formatting
 
 Begin!
 

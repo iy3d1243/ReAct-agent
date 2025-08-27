@@ -4,10 +4,10 @@
 # Main model configuration (for GitLab and general operations)
 model:
   type: mistral
-  model_id: mistral-medium
+  model_id: devstral-medium-2507
   config:
     temperature: 0.0
-    max_tokens: 1000
+    max_tokens: 100000
     api_url: https://api.mistral.ai/v1/chat/completions
 
 # SQL model configuration (optimized for SQL operations)
@@ -16,7 +16,7 @@ sql_model:
   model_id: mistral-large-latest
   config:
     temperature: 0.0
-    max_tokens: 1000
+    max_tokens: 100000
     api_url: https://api.mistral.ai/v1/chat/completions
 
 # GitLab configuration
@@ -57,7 +57,7 @@ file_system:
 
 # Agent behavior configuration
 agent:
-  verbose: true
+  verbose: false
   max_iterations: 15
   execution_timeout: 300.0
   debug: false
