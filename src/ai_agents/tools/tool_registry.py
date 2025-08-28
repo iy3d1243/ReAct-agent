@@ -10,6 +10,7 @@ from .search import SearchTool
 from .gitlab_tools import GitLabFileTool, GitLabSHATool, GitLabTimestampTool
 from .file_tools import PCAPListTool, LogListTool, PCAPInfoTool, LogContentTool, LogSearchTool
 from .sql_tools import SQLSchemaTool, SQLQueryTool, SQLCheckerTool
+from .utility_tools import FinalAnswerTool, InfoExtractionTool
 
 
 class ToolRegistry:
@@ -76,3 +77,7 @@ ToolRegistry.register(LogSearchTool)
 ToolRegistry.register(SQLSchemaTool)
 ToolRegistry.register(SQLQueryTool)
 ToolRegistry.register(SQLCheckerTool)
+
+# Register Utility tools
+ToolRegistry.register(FinalAnswerTool)
+ToolRegistry.register(InfoExtractionTool)

@@ -8,7 +8,7 @@ import requests
 import base64
 import json
 from datetime import datetime
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, Union
 from .base import BaseTool
 
 
@@ -22,17 +22,17 @@ class GitLabSHATool(BaseTool):
 
     @property
     def name(self) -> str:
-        return "gitlab_file_sha"
+        return "get_file_sha"
 
     @property
     def description(self) -> str:
         return "Get SHA hash of a file at a specific commit reference. Input should be JSON with 'commit_ref' and 'file_path' keys."
 
-    def run(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
+    def run(self, input_data: Union[str, Dict[str, Any]]) -> Dict[str, Any]:
         """Get SHA hash of a file at a specific commit reference.
         
         Args:
-            input_data: Dict with keys:
+            input_data: String (JSON) or Dict with keys:
                 - commit_ref: Commit SHA, branch name, or tag
                 - file_path: Path to the file in the repository
                 
@@ -40,16 +40,30 @@ class GitLabSHATool(BaseTool):
             Dict with 'sha' key containing the file SHA hash
         """
         try:
-            commit_ref = input_data.get('commit_ref', 'main')
-            file_path = input_data['file_path']
+            # Handle both string and dict inputs
+            if isinstance(input_data, str):
+                try:
+                    input_data = json.loads(input_data)
+                except json.JSONDecodeError:
+                    return {"error": "Invalid JSON input. Expected format: {'commit_ref': 'main', 'file_path': 'path/to/file'}"}
             
-            gitlab_config = self.config.get('gitlab', {})
+            commit_ref = input_data.get('commit_ref', 'main')
+            file_path = input_data.get('file_path')
+            
+            if not file_path:
+                return {"error": "file_path is required"}
+            
+            # Build GitLab config from individual parameters
+            gitlab_config = self._build_gitlab_config()
+            if not gitlab_config:
+                return {"error": "GitLab configuration not available"}
+            
             gitlab_url = gitlab_config.get('url', 'https://gitlab.com')
             project_id = gitlab_config.get('project_id')
             token = gitlab_config.get('token')
             
             if not project_id or not token:
-                raise GitLabAPIError("GitLab project_id and token must be configured")
+                return {"error": "GitLab project_id and token must be configured"}
             
             headers = {
                 'Authorization': f'Bearer {token}',
@@ -70,7 +84,7 @@ class GitLabSHATool(BaseTool):
             sha = file_data.get('blob_id')
             
             if not sha:
-                raise GitLabAPIError("No blob_id found in response")
+                return {"error": "No blob_id found in response"}
                 
             return {"sha": sha, "commit_ref": commit_ref, "file_path": file_path}
             
@@ -82,23 +96,44 @@ class GitLabSHATool(BaseTool):
         except Exception as e:
             return {"error": f"GitLab API error: {str(e)}"}
 
+    def _build_gitlab_config(self) -> Optional[Dict[str, Any]]:
+        """Build GitLab configuration from individual parameters."""
+        try:
+            from ai_agents.utils.config_loader import load_env_vars
+            
+            # Start with config from tool initialization
+            gitlab_config = self.config.get('gitlab', {})
+            
+            # Override with environment variables
+            env_vars = load_env_vars()
+            if env_vars.get("GITLAB_URL"):
+                gitlab_config["url"] = env_vars["GITLAB_URL"]
+            if env_vars.get("GITLAB_PROJECT_ID"):
+                gitlab_config["project_id"] = env_vars["GITLAB_PROJECT_ID"]
+            if env_vars.get("GITLAB_TOKEN"):
+                gitlab_config["token"] = env_vars["GITLAB_TOKEN"]
+            
+            return gitlab_config
+        except Exception:
+            return None
+
 
 class GitLabTimestampTool(BaseTool):
     """Tool for getting file SHA from branch at specific timestamp."""
 
     @property
     def name(self) -> str:
-        return "gitlab_file_timestamp"
+        return "get_file_sha_from_branch_timestamp"
 
     @property
     def description(self) -> str:
         return "Get SHA hash of a file from latest commit on branch before a specific timestamp. Input should be JSON with 'branch', 'timestamp', and 'file_path' keys."
 
-    def run(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
+    def run(self, input_data: Union[str, Dict[str, Any]]) -> Dict[str, Any]:
         """Get file SHA from branch at specific timestamp.
         
         Args:
-            input_data: Dict with keys:
+            input_data: String (JSON) or Dict with keys:
                 - branch: Branch name
                 - timestamp: ISO format timestamp
                 - file_path: Path to the file in the repository
@@ -107,20 +142,34 @@ class GitLabTimestampTool(BaseTool):
             Dict with 'sha' key containing the file SHA hash
         """
         try:
+            # Handle both string and dict inputs
+            if isinstance(input_data, str):
+                try:
+                    input_data = json.loads(input_data)
+                except json.JSONDecodeError:
+                    return {"error": "Invalid JSON input. Expected format: {'branch': 'main', 'timestamp': '2024-01-15', 'file_path': 'path/to/file'}"}
+            
             branch = input_data.get('branch', 'main')
-            timestamp = input_data['timestamp']
-            file_path = input_data['file_path']
+            timestamp = input_data.get('timestamp')
+            file_path = input_data.get('file_path')
+            
+            if not timestamp or not file_path:
+                return {"error": "timestamp and file_path are required"}
             
             # Normalize timestamp
             timestamp = self._normalize_timestamp(timestamp)
             
-            gitlab_config = self.config.get('gitlab', {})
+            # Build GitLab config from individual parameters
+            gitlab_config = self._build_gitlab_config()
+            if not gitlab_config:
+                return {"error": "GitLab configuration not available"}
+            
             gitlab_url = gitlab_config.get('url', 'https://gitlab.com')
             project_id = gitlab_config.get('project_id')
             token = gitlab_config.get('token')
             
             if not project_id or not token:
-                raise GitLabAPIError("GitLab project_id and token must be configured")
+                return {"error": "GitLab project_id and token must be configured"}
             
             headers = {
                 'Authorization': f'Bearer {token}',
@@ -187,38 +236,73 @@ class GitLabTimestampTool(BaseTool):
         
         return timestamp
 
+    def _build_gitlab_config(self) -> Optional[Dict[str, Any]]:
+        """Build GitLab configuration from individual parameters."""
+        try:
+            from ai_agents.utils.config_loader import load_env_vars
+            
+            # Start with config from tool initialization
+            gitlab_config = self.config.get('gitlab', {})
+            
+            # Override with environment variables
+            env_vars = load_env_vars()
+            if env_vars.get("GITLAB_URL"):
+                gitlab_config["url"] = env_vars["GITLAB_URL"]
+            if env_vars.get("GITLAB_PROJECT_ID"):
+                gitlab_config["project_id"] = env_vars["GITLAB_PROJECT_ID"]
+            if env_vars.get("GITLAB_TOKEN"):
+                gitlab_config["token"] = env_vars["GITLAB_TOKEN"]
+            
+            return gitlab_config
+        except Exception:
+            return None
+
 
 class GitLabFileTool(BaseTool):
     """Tool for getting file content from GitLab using SHA hash."""
 
     @property
     def name(self) -> str:
-        return "gitlab_file_content"
+        return "get_file_content"
 
     @property
     def description(self) -> str:
         return "Get file content using SHA hash. Input should be JSON with 'file_sha' key."
 
-    def run(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
+    def run(self, input_data: Union[str, Dict[str, Any]]) -> Dict[str, Any]:
         """Get file content using SHA hash.
         
         Args:
-            input_data: Dict with keys:
+            input_data: String (JSON) or Dict with keys:
                 - file_sha: SHA hash of the file blob
                 
         Returns:
             Dict with 'content' key containing the file content
         """
         try:
-            file_sha = input_data['file_sha']
+            # Handle both string and dict inputs
+            if isinstance(input_data, str):
+                try:
+                    input_data = json.loads(input_data)
+                except json.JSONDecodeError:
+                    return {"error": "Invalid JSON input. Expected format: {'file_sha': 'sha_hash'}"}
             
-            gitlab_config = self.config.get('gitlab', {})
+            file_sha = input_data.get('file_sha')
+            
+            if not file_sha:
+                return {"error": "file_sha is required"}
+            
+            # Build GitLab config from individual parameters
+            gitlab_config = self._build_gitlab_config()
+            if not gitlab_config:
+                return {"error": "GitLab configuration not available"}
+            
             gitlab_url = gitlab_config.get('url', 'https://gitlab.com')
             project_id = gitlab_config.get('project_id')
             token = gitlab_config.get('token')
             
             if not project_id or not token:
-                raise GitLabAPIError("GitLab project_id and token must be configured")
+                return {"error": "GitLab project_id and token must be configured"}
             
             headers = {
                 'Authorization': f'Bearer {token}',
@@ -257,3 +341,24 @@ class GitLabFileTool(BaseTool):
                 return {"error": f"HTTP error: {str(e)}"}
         except Exception as e:
             return {"error": f"GitLab API error: {str(e)}"}
+
+    def _build_gitlab_config(self) -> Optional[Dict[str, Any]]:
+        """Build GitLab configuration from individual parameters."""
+        try:
+            from ai_agents.utils.config_loader import load_env_vars
+            
+            # Start with config from tool initialization
+            gitlab_config = self.config.get('gitlab', {})
+            
+            # Override with environment variables
+            env_vars = load_env_vars()
+            if env_vars.get("GITLAB_URL"):
+                gitlab_config["url"] = env_vars["GITLAB_URL"]
+            if env_vars.get("GITLAB_PROJECT_ID"):
+                gitlab_config["project_id"] = env_vars["GITLAB_PROJECT_ID"]
+            if env_vars.get("GITLAB_TOKEN"):
+                gitlab_config["token"] = env_vars["GITLAB_TOKEN"]
+            
+            return gitlab_config
+        except Exception:
+            return None
