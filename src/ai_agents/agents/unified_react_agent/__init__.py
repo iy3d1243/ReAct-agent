@@ -10,6 +10,7 @@ from langchain.agents import create_react_agent, AgentExecutor
 from langchain_core.prompts import PromptTemplate
 from ..agent_base import AgentBase
 from ai_agents.tools.unified_tool_factory import UnifiedToolFactory
+import yaml 
 
 
 class UnifiedReActAgent(AgentBase):
@@ -95,62 +96,11 @@ class UnifiedReActAgent(AgentBase):
 
     def build_agent(self) -> AgentExecutor:
         """Build the ReAct agent executor."""
-        react_prompt = PromptTemplate.from_template("""
-        You are a unified assistant that can help with GitLab file operations, SQL database queries, and local file system operations (PCAP and log files).
-
-        You have access to the following tools:
-        {tools}
-
-        Use the following format:
-
-        Question: the input question you must answer
-        Thought: you should always think about what to do
-        Action: the action to take, should be one of [{tool_names}]
-        Action Input: the input to the action
-        Observation: the result of the action
-        ... (this Thought/Action/Action Input/Observation can repeat N times)
-        Thought: I now know the final answer
-        Final Answer: the final answer to the original input question
-
-        IMPORTANT RULES:
-
-        For GitLab operations:
-        1. Always start by using the 'extract_info' tool to understand what the user is asking for
-        2. For getting file content, you typically need to:
-        - First get the SHA hash using 'get_file_sha' or 'get_file_sha_from_branch_timestamp'
-        - Then get the content using 'get_file_content'
-        3. Handle timestamps by normalizing them to ISO format (YYYY-MM-DDTHH:MM:SSZ)
-        4. Default branch is 'main' if not specified
-
-        For SQL operations:
-        1. Never make up or guess any value (e.g., `sha`, `status`, `duration`, etc.).
-        2. Start by using `sql_db_schema` to understand the database structure . 
-        3. Use `sql_db_query_checker` to verify any SQL query before running it.
-        4. Use `sql_db_query` to retrieve real data.
-        5. Use JOINs between tables only when needed and based on schema relationships.
-        6. When finished with SQL queries, use the `final_answer_tool` with the exact result.
-        7. Do NOT format SQL code using markdown or triple backticks.
-
-        For File System operations (PCAP and Log files):
-        1. Use `list_pcap_files` to see available PCAP files in the pcap folder
-        2. Use `list_log_files` to see available log files in the log folder
-        3. Use `get_pcap_info` to get detailed information about a specific PCAP file
-        4. Use `get_log_content` to read log file content (supports limiting lines and tail/head options)
-        5. Use `search_logs` to search for specific terms across all log files
-        6. File operations work with local file system, not GitLab repository
-
-        General rules:
-        7. If a tool returns an error, DO NOT retry the same action. Instead, explain the error in your Final Answer
-        8. Once you have the information requested, immediately provide the Final Answer - do not keep searching
-        9. If you cannot complete the task due to errors, explain what went wrong in your Final Answer
-        10. the database contains metadata about test cases, runs, and executions while the GitLab repository contains source code and file content
-        11. Always return the Final Answer in a clean, readable format without unnecessary formatting
-
-        Begin!
-
-        Question: {input}
-        Thought: {agent_scratchpad}
-        """)
+        
+        with open("C:\\Users\\iyed\\Desktop\\total\\src\\ai_agents\\agents\\unified_react_agent\\config.yaml","r") as f :
+            sys_template=yaml.safe_load(f)["system_prompt"]
+        
+        react_prompt = PromptTemplate.from_template(sys_template)
 
         agent = create_react_agent(self.model, self.tools, react_prompt)
 
