@@ -37,7 +37,7 @@ class UnifiedToolFactory:
             timestamp_tool = timestamp_tool_cls({"gitlab": self.config.get("gitlab", {})})
             info_tool = info_tool_cls({})
             
-            # Create LangChain Tool wrappers - now much simpler!
+            # Create LangChain Tool wrappers 
             tools.extend([
                 Tool(
                     name="get_file_sha",
@@ -89,7 +89,7 @@ class UnifiedToolFactory:
             log_content_tool = log_content_tool_cls({"file_system": file_config})
             log_search_tool = log_search_tool_cls({"file_system": file_config})
             
-            # Create LangChain Tool wrappers - now much simpler!
+            # Create LangChain Tool wrappers 
             tools.extend([
                 Tool(
                     name="list_pcap_files",

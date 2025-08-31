@@ -1,0 +1,219 @@
+# PCAP File Header
+# File format: libpcap
+# Version: 2.4
+# Snap length: 65535
+# Link type: Ethernet
+
+# Packet 1
+2024-01-15 10:30:15.123456 00:1B:44:11:3A:B7 -> 00:1B:44:11:3A:B8 IPv4 60 bytes
+Source: 192.168.1.100:54321 -> Destination: 192.168.1.1:80
+TCP Flags: SYN, Window: 65535, Checksum: 0xABCD
+Payload: [SYN] Seq=1234567890, Ack=0
+
+# Packet 2
+2024-01-15 10:30:15.124567 00:1B:44:11:3A:B8 -> 00:1B:44:11:3A:B7 IPv4 60 bytes
+Source: 192.168.1.1:80 -> Destination: 192.168.1.100:54321
+TCP Flags: SYN+ACK, Window: 65535, Checksum: 0xEFGH
+Payload: [SYN, ACK] Seq=9876543210, Ack=1234567891
+
+# Packet 3
+2024-01-15 10:30:15.125678 00:1B:44:11:3A:B7 -> 00:1B:44:11:3A:B8 IPv4 60 bytes
+Source: 192.168.1.100:54321 -> Destination: 192.168.1.1:80
+TCP Flags: ACK, Window: 65535, Checksum: 0xIJKL
+Payload: [ACK] Seq=1234567891, Ack=9876543211
+
+# Packet 4
+2024-01-15 10:30:15.126789 00:1B:44:11:3A:B7 -> 00:1B:44:11:3A:B8 IPv4 1500 bytes
+Source: 192.168.1.100:54321 -> Destination: 192.168.1.1:80
+TCP Flags: PSH+ACK, Window: 65535, Checksum: 0xMNOP
+Payload: [PSH, ACK] Seq=1234567891, Ack=9876543211
+HTTP Request: GET /index.html HTTP/1.1
+Host: 192.168.1.1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Connection: keep-alive
+
+# Packet 5
+2024-01-15 10:30:15.127890 00:1B:44:11:3A:B8 -> 00:1B:44:11:3A:B7 IPv4 1500 bytes
+Source: 192.168.1.1:80 -> Destination: 192.168.1.100:54321
+TCP Flags: PSH+ACK, Window: 65535, Checksum: 0xQRST
+Payload: [PSH, ACK] Seq=9876543211, Ack=1234567941
+HTTP Response: HTTP/1.1 200 OK
+Date: Mon, 15 Jan 2024 10:30:15 GMT
+Server: Apache/2.4.41 (Ubuntu)
+Last-Modified: Mon, 15 Jan 2024 10:25:00 GMT
+ETag: "12345-abcdef-1234567890"
+Accept-Ranges: bytes
+Content-Length: 1234
+Content-Type: text/html
+
+# Packet 6
+2024-01-15 10:30:15.128901 00:1B:44:11:3A:B8 -> 00:1B:44:11:3A:B7 IPv4 1500 bytes
+Source: 192.168.1.1:80 -> Destination: 192.168.1.100:54321
+TCP Flags: PSH+ACK, Window: 65535, Checksum: 0xUVWX
+Payload: [PSH, ACK] Seq=9876544711, Ack=1234567941
+HTML Content: <!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to Network Server</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h1>Welcome to the Network Server</h1>
+    <p>This is a sample HTML page for packet capture demonstration.</p>
+    <ul>
+        <li>Packet analysis</li>
+        <li>Network monitoring</li>
+        <li>Security testing</li>
+    </ul>
+</body>
+</html>
+
+# Packet 7
+2024-01-15 10:30:15.129012 00:1B:44:11:3A:B7 -> 00:1B:44:11:3A:B8 IPv4 60 bytes
+Source: 192.168.1.100:54321 -> Destination: 192.168.1.1:80
+TCP Flags: ACK, Window: 65535, Checksum: 0xYZAB
+Payload: [ACK] Seq=1234567941, Ack=9876546211
+
+# Packet 8
+2024-01-15 10:30:15.130123 00:1B:44:11:3A:B7 -> 00:1B:44:11:3A:B8 IPv4 60 bytes
+Source: 192.168.1.100:54321 -> Destination: 192.168.1.1:80
+TCP Flags: FIN+ACK, Window: 65535, Checksum: 0xCDEF
+Payload: [FIN, ACK] Seq=1234567941, Ack=9876546211
+
+# Packet 9
+2024-01-15 10:30:15.131234 00:1B:44:11:3A:B8 -> 00:1B:44:11:3A:B7 IPv4 60 bytes
+Source: 192.168.1.1:80 -> Destination: 192.168.1.100:54321
+TCP Flags: FIN+ACK, Window: 65535, Checksum: 0xGHIJ
+Payload: [FIN, ACK] Seq=9876546211, Ack=1234567942
+
+# Packet 10
+2024-01-15 10:30:15.132345 00:1B:44:11:3A:B7 -> 00:1B:44:11:3A:B8 IPv4 60 bytes
+Source: 192.168.1.100:54321 -> Destination: 192.168.1.1:80
+TCP Flags: ACK, Window: 65535, Checksum: 0xKLMN
+Payload: [ACK] Seq=1234567942, Ack=9876546212
+
+# Additional packets for file size...
+# Packet 11
+2024-01-15 10:30:16.123456 00:1B:44:11:3A:B9 -> 00:1B:44:11:3A:BA IPv4 60 bytes
+Source: 192.168.1.101:54322 -> Destination: 192.168.1.1:443
+TCP Flags: SYN, Window: 65535, Checksum: 0xOPQR
+Payload: [SYN] Seq=2345678901, Ack=0
+
+# Packet 12
+2024-01-15 10:30:16.124567 00:1B:44:11:3A:BA -> 00:1B:44:11:3A:B9 IPv4 60 bytes
+Source: 192.168.1.1:443 -> Destination: 192.168.1.101:54322
+TCP Flags: SYN+ACK, Window: 65535, Checksum: 0xSTUV
+Payload: [SYN, ACK] Seq=8765432109, Ack=2345678902
+
+# Packet 13
+2024-01-15 10:30:16.125678 00:1B:44:11:3A:B9 -> 00:1B:44:11:3A:BA IPv4 60 bytes
+Source: 192.168.1.101:54322 -> Destination: 192.168.1.1:443
+TCP Flags: ACK, Window: 65535, Checksum: 0xWXYZ
+Payload: [ACK] Seq=2345678902, Ack=8765432110
+
+# Packet 14
+2024-01-15 10:30:16.126789 00:1B:44:11:3A:B9 -> 00:1B:44:11:3A:BA IPv4 1500 bytes
+Source: 192.168.1.101:54322 -> Destination: 192.168.1.1:443
+TCP Flags: PSH+ACK, Window: 65535, Checksum: 0x1234
+Payload: [PSH, ACK] Seq=2345678902, Ack=8765432110
+HTTPS Request: POST /api/login HTTP/1.1
+Host: 192.168.1.1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+Content-Type: application/json
+Content-Length: 89
+Accept: application/json
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Connection: keep-alive
+
+# Packet 15
+2024-01-15 10:30:16.127890 00:1B:44:11:3A:BA -> 00:1B:44:11:3A:B9 IPv4 1500 bytes
+Source: 192.168.1.1:443 -> Destination: 192.168.1.101:54322
+TCP Flags: PSH+ACK, Window: 65535, Checksum: 0x5678
+Payload: [PSH, ACK] Seq=8765432110, Ack=2345679002
+HTTPS Response: HTTP/1.1 200 OK
+Date: Mon, 15 Jan 2024 10:30:16 GMT
+Server: nginx/1.18.0
+Content-Type: application/json
+Content-Length: 156
+Connection: keep-alive
+Cache-Control: no-cache
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+
+# Packet 16
+2024-01-15 10:30:16.128901 00:1B:44:11:3A:BA -> 00:1B:44:11:3A:B9 IPv4 1500 bytes
+Source: 192.168.1.1:443 -> Destination: 192.168.1.101:54322
+TCP Flags: PSH+ACK, Window: 65535, Checksum: 0x9ABC
+Payload: [PSH, ACK] Seq=8765433610, Ack=2345679002
+JSON Response: {"status":"success","message":"Login successful","user":{"id":12345,"username":"john.doe","email":"john.doe@example.com","role":"user"},"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"}
+
+# Packet 17
+2024-01-15 10:30:16.129012 00:1B:44:11:3A:B9 -> 00:1B:44:11:3A:BA IPv4 60 bytes
+Source: 192.168.1.101:54322 -> Destination: 192.168.1.1:443
+TCP Flags: ACK, Window: 65535, Checksum: 0xDEF0
+Payload: [ACK] Seq=2345679002, Ack=8765435110
+
+# Packet 18
+2024-01-15 10:30:16.130123 00:1B:44:11:3A:B9 -> 00:1B:44:11:3A:BA IPv4 60 bytes
+Source: 192.168.1.101:54322 -> Destination: 192.168.1.1:443
+TCP Flags: FIN+ACK, Window: 65535, Checksum: 0x1234
+Payload: [FIN, ACK] Seq=2345679002, Ack=8765435110
+
+# Packet 19
+2024-01-15 10:30:16.131234 00:1B:44:11:3A:BA -> 00:1B:44:11:3A:B9 IPv4 60 bytes
+Source: 192.168.1.1:443 -> Destination: 192.168.1.101:54322
+TCP Flags: FIN+ACK, Window: 65535, Checksum: 0x5678
+Payload: [FIN, ACK] Seq=8765435110, Ack=2345679003
+
+# Packet 20
+2024-01-15 10:30:16.132345 00:1B:44:11:3A:B9 -> 00:1B:44:11:3A:BA IPv4 60 bytes
+Source: 192.168.1.101:54322 -> Destination: 192.168.1.1:443
+TCP Flags: ACK, Window: 65535, Checksum: 0x9ABC
+Payload: [ACK] Seq=2345679003, Ack=8765435111
+
+# DNS Query Packets
+# Packet 21
+2024-01-15 10:30:17.123456 00:1B:44:11:3A:BB -> 00:1B:44:11:3A:BC IPv4 60 bytes
+Source: 192.168.1.102:54323 -> Destination: 8.8.8.8:53
+UDP Length: 32, Checksum: 0xDEF0
+DNS Query: A record for www.google.com
+
+# Packet 22
+2024-01-15 10:30:17.124567 00:1B:44:11:3A:BC -> 00:1B:44:11:3A:BB IPv4 60 bytes
+Source: 8.8.8.8:53 -> Destination: 192.168.1.102:54323
+UDP Length: 48, Checksum: 0x1234
+DNS Response: A record www.google.com -> 142.250.190.78
+
+# ICMP Packets
+# Packet 23
+2024-01-15 10:30:18.123456 00:1B:44:11:3A:BD -> 00:1B:44:11:3A:BE IPv4 60 bytes
+Source: 192.168.1.103 -> Destination: 8.8.8.8
+ICMP Type: 8 (Echo Request), Code: 0, Checksum: 0x5678
+Payload: Echo request ID=1234, Sequence=1
+
+# Packet 24
+2024-01-15 10:30:18.124567 00:1B:44:11:3A:BE -> 00:1B:44:11:3A:BD IPv4 60 bytes
+Source: 8.8.8.8 -> Destination: 192.168.1.103
+ICMP Type: 0 (Echo Reply), Code: 0, Checksum: 0x9ABC
+Payload: Echo reply ID=1234, Sequence=1
+
+# ARP Packets
+# Packet 25
+2024-01-15 10:30:19.123456 00:1B:44:11:3A:BF -> FF:FF:FF:FF:FF:FF IPv4 60 bytes
+Source: 192.168.1.104 -> Destination: 192.168.1.1
+ARP Request: Who has 192.168.1.1? Tell 192.168.1.104
+
+# Packet 26
+2024-01-15 10:30:19.124567 00:1B:44:11:3A:C0 -> 00:1B:44:11:3A:BF IPv4 60 bytes
+Source: 192.168.1.1 -> Destination: 192.168.1.104
+ARP Reply: 192.168.1.1 is at 00:1B:44:11:3A:C0
+
+# End of capture file
+# Total packets captured: 26
+# File size: ~8.5 KB
+# Capture duration: 4 seconds

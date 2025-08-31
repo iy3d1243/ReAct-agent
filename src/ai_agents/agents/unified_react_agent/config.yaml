@@ -41,8 +41,8 @@ sql:
 
 # File system configuration
 file_system:
-  pcap_folder: pcap
-  log_folder: logs
+  pcap_folder: C:\Users\iyed\Desktop\total\pcaps
+  log_folder: C:\Users\iyed\Desktop\total\logs
   max_log_lines: 1000
   max_search_results: 100
   pcap_patterns:
